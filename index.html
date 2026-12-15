@@ -283,6 +283,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .logo-band{margin-top:16px;padding-block:28px}
   .map .cname{font-size:34px}
   .map .cyear{font-size:20px}
+  /* tappe della vita: linea verticale con pallini, anno grande sopra il testo */
+  .life{position:relative;padding-left:30px}
+  .life li:not(:last-child)::after{content:"";position:absolute;left:-21px;top:20px;bottom:-4px;width:2px;background:color-mix(in srgb,var(--accent) 35%,var(--line))}
+  .life li:last-child{padding-bottom:0}
+  .life li{display:block;padding:0 0 24px;border-top:0;position:relative}
+  .life li:hover{padding-left:0}
+  .life li::before{content:"";position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+  .life li.next::before{background:var(--accent)}
+  .life .yr{display:block;font-family:var(--f-display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--accent);padding:0 0 2px}
+  .life li span:last-child{display:block;font-size:1rem;line-height:1.5}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
