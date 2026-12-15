@@ -6,6 +6,9 @@
 <title>Tommaso Rosa | Comunicazione digitale e social media</title>
 <meta name="description" content="Sono Tommaso Rosa: da bambino aprivo canali YouTube, oggi ne ho fatto un mestiere. Comunicazione digitale per i brand che vogliono parlare ai giovani.">
 <link rel="canonical" href="https://tommasorosa.com/">
+<link rel="alternate" hreflang="it" href="https://tommasorosa.com/">
+<link rel="alternate" hreflang="en" href="https://tommasorosa.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://tommasorosa.com/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Tommaso Rosa">
@@ -68,6 +71,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:6px}
 nav a{text-decoration:none;font-weight:500;font-size:.92rem;padding:7px 14px;border-radius:999px;transition:background .2s}
 nav a:hover{background:var(--line)}
+nav a.lang{border:1.5px solid var(--line);font-weight:600;letter-spacing:.02em}
+nav a.lang:hover{border-color:var(--ink);background:transparent}
 nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 
 /* hero */
@@ -334,6 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <nav aria-label="Pagine">
       <a href="#home" id="nav-home">Home</a>
       <a href="#contatti" id="nav-contatti">Contatti</a>
+      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
     </nav>
   </div>
 </header>

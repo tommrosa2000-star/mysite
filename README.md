@@ -3,6 +3,7 @@
 Sito personale di Tommaso Rosa. Sito statico, senza dipendenze: si pubblica copiando i file così come sono.
 
 - `index.html`: tutto il sito (Home e Contatti, che si apre con `#contatti`)
+- `en/index.html`: versione inglese, generata da `index.html` con `python3 -I tools/make_en.py` (le traduzioni stanno nello script)
 - `tommaso-hero.jpg`: foto
 - `loghi/`: loghi dei brand
 - `robots.txt`, `sitemap.xml`: per Google
