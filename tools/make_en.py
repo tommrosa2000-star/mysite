@@ -23,6 +23,8 @@ T = [
     ('"knowsAbout": ["Comunicazione digitale", "Social media marketing", "Brand identity", "Advertising", "Video marketing"]',
      '"knowsAbout": ["Digital communication", "Social media marketing", "Brand identity", "Advertising", "Video marketing"]'),
     # percorsi dei file (la pagina sta in /en/)
+    ('href="fonts/bricolage-grotesque-latin-400-800.woff2"', 'href="../fonts/bricolage-grotesque-latin-400-800.woff2"'),
+    ('<link rel="stylesheet" href="fonts/fonts.css">', '<link rel="stylesheet" href="../fonts/fonts.css">'),
     ('src="tommaso-hero.jpg"', 'src="../tommaso-hero.jpg"'),
     ('src="loghi/', 'src="../loghi/'),
     # menu e selettore lingua
@@ -160,7 +162,8 @@ T = [
     ('value="Altro"><span>Altro</span>', 'value="Other"><span>Other</span>'),
     ('>Messaggio</label>', '>Message</label>'),
     ('placeholder="Raccontami in due righe cosa hai in mente"', 'placeholder="Tell me in a couple of lines what you have in mind"'),
-    ('Acconsento al trattamento dei miei dati per ricevere una risposta.', 'I agree to my data being processed so I can get a reply.'),
+    ('<span>Ho letto l\'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta.</span>',
+     '<span>I have read the <a href="privacy.html">privacy policy</a> and agree to my data being processed so I can get a reply.</span>'),
     ('value="Nuovo messaggio da tommasorosa.com"', 'value="New message from tommasorosa.com (EN)"'),
     ('Invia messaggio <b>', 'Send message <b>'),
     ('Comunicazione per la tua azienda', 'Communication for your company'),

@@ -5,6 +5,8 @@ Sito personale di Tommaso Rosa. Sito statico, senza dipendenze: si pubblica copi
 - `index.html`: tutto il sito (Home e Contatti, che si apre con `#contatti`)
 - `en/index.html`: versione inglese, generata da `index.html` con `python3 -I tools/make_en.py` (le traduzioni stanno nello script)
 - `tommaso-hero.jpg`: foto
+- `privacy.html`, `en/privacy.html`: informativa privacy (titolare Tommaso Rosa)
+- `fonts/`: caratteri ospitati sul sito, così i visitatori non inviano il loro IP a Google
 - `loghi/`: loghi dei brand
 - `robots.txt`, `sitemap.xml`: per Google
 

@@ -20,9 +20,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23FF4A1C'/%3E%3Cpath d='M19 18h26v8h-9v22h-8V26h-9z' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tommaso Rosa", "url": "https://tommasorosa.com/", "image": "https://tommasorosa.com/tommaso-hero.jpg", "jobTitle": "Co-Founder & CEO", "worksFor": {"@type": "Organization", "name": "Makerloop", "url": "https://makerloop.it"}, "address": {"@type": "PostalAddress", "addressLocality": "Milano", "addressCountry": "IT"}, "knowsAbout": ["Comunicazione digitale", "Social media marketing", "Brand identity", "Advertising", "Video marketing"], "sameAs": ["https://www.youtube.com/@TommasoRosa00", "https://www.instagram.com/_tommasorosa_/", "https://www.linkedin.com/in/tommasorosa/"]}</script>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: sito editoriale a tipografia forte. Niente trovata unica: i titoli si muovono con lo scroll, il testo si "accende" mentre lo leggi, e ovunque ci sono piccoli dettagli che reagiscono. */
 :root{
@@ -293,6 +292,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.consent a{color:var(--ink)}
 .consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
 .form .btn{align-self:flex-start}
 .form .btn[disabled]{opacity:.6;cursor:wait}
@@ -536,7 +536,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           </div>
         </fieldset>
         <div class="field"><label for="f-msg">Messaggio</label><textarea id="f-msg" name="messaggio" rows="5" required maxlength="4000" placeholder="Raccontami in due righe cosa hai in mente"></textarea></div>
-        <label class="consent"><input id="f-privacy" type="checkbox" required> <span>Acconsento al trattamento dei miei dati per ricevere una risposta.</span></label>
+        <label class="consent"><input id="f-privacy" type="checkbox" required> <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta.</span></label>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="hidden" name="_subject" value="Nuovo messaggio da tommasorosa.com">
         <button class="btn" type="submit" id="f-send">Invia messaggio <b>→</b></button>
