@@ -9,9 +9,8 @@ Sito personale di Tommaso Rosa. Sito statico, senza dipendenze: si pubblica copi
 
 ## Form dei contatti
 
-Il form invia i messaggi all'indirizzo scritto in `data-endpoint`, nel tag `<form id="contact-form">` di `index.html`. Finché è vuoto, chi prova a inviare vede un invito a scrivere su LinkedIn.
+Il form invia i messaggi a Formspree (`data-endpoint` nel tag `<form id="contact-form">` di `index.html`), che li inoltra per email a Tommaso. Formspree usa il campo email del lead come indirizzo di risposta.
 
-Per collegarlo con Formspree (gratuito): crea un account su formspree.io, crea un form e incolla il suo indirizzo, per esempio `data-endpoint="https://formspree.io/f/abcd1234"`.
 
 ## Pubblicare sul VPS
 
