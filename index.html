@@ -157,7 +157,8 @@ nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 .hello .ch{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .2s}
 .hello .ch:hover{transform:translateY(-.12em) rotate(-6deg);color:var(--accent)}
 .hello .w{display:inline-block;white-space:nowrap}
-.hello .greet{display:block;width:max-content;overflow:clip;padding:.14em .1em .16em 0;margin:-.14em 0 -.16em}
+.hello .l1{white-space:nowrap}
+.hello .greet{display:inline-block;overflow:clip;vertical-align:top;padding:.14em .04em .16em 0;margin:-.14em -.04em -.16em 0;transition:width .5s cubic-bezier(.3,1,.4,1)}
 .hello .greet .ch{will-change:transform}
 .tickle{display:block;height:1.4em;margin-top:10px;font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
 .hero{padding-block:40px 40px}
@@ -350,11 +351,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap hero">
     <div class="hero-grid">
       <div class="hero-text">
-      <h1 class="hello" id="hello" data-words="Ciao!|Hey!|What's up?|Hola!|Salut!">Ciao! Sono Tommaso</h1>
+      <h1 class="hello" id="hello" data-words="Ciao!|Hey!|What's up?">Ciao! Sono Tommaso</h1>
       <span class="tickle" id="tickle" aria-live="polite"></span>
       <div class="stack">
         <p class="claim">Da bambino aprivo canali YouTube. <span class="mark">Oggi ne ho fatto un mestiere.</span></p>
-        <p class="sub">Oggi ho 26 anni, vivo a <span class="tip" tabindex="0" data-tip="dal 2024">Milano</span> e ho già la testa a Londra. Qui trovi la mia storia, i numeri veri, i miei speech e il modo più veloce per scrivermi.</p>
+        <p class="sub">Oggi ho 26 anni, vivo a Milano e ho già la testa a Londra. Qui trovi la mia storia, i numeri veri, i miei speech e il modo più veloce per scrivermi.</p>
       </div>
       </div>
       <figure class="photo"><img src="tommaso-hero.jpg" alt="Tommaso Rosa con lo smartphone in mano" width="1200" height="1500"></figure>
@@ -577,10 +578,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   // "Sono Tommaso." lettera per lettera, senza spezzare le parole
   var h=$('hello'), txt=h.textContent; h.setAttribute('aria-label',txt); h.textContent='';
   var fill=function(el,word){ el.textContent=''; word.split('').forEach(function(c){ var s=document.createElement('span'); s.className='ch'; s.textContent=c===' '?'\u00a0':c; el.appendChild(s); }); };
+  // riga 1: saluto + "Sono", riga 2: "Tommaso"
+  var l1=document.createElement('span'); l1.className='l1'; h.appendChild(l1);
   txt.split(' ').forEach(function(word,i){
-    if(i>1) h.appendChild(document.createTextNode(' '));
     var w=document.createElement('span'); w.className='w'+(i===0?' greet':'')+(i>=2?' em':''); w.setAttribute('aria-hidden','true');
-    fill(w,word); h.appendChild(w);
+    fill(w,word);
+    if(i<2){ if(i) l1.appendChild(document.createTextNode(' ')); l1.appendChild(w); }
+    else { h.appendChild(document.createElement(i===2?'br':'wbr')); if(i>2) h.appendChild(document.createTextNode(' ')); h.appendChild(w); }
   });
   // il saluto cambia parola: Ciao! Hey! What's up?...
   var greet=h.querySelector('.greet'), gw=(h.getAttribute('data-words')||'').split('|').filter(Boolean), gi=0;
@@ -590,7 +594,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       var out=[].slice.call(greet.children), next=gw[(gi=(gi+1)%gw.length)];
       out.forEach(function(c,i){ c.animate([{transform:'translateY(0)'},{transform:'translateY(-115%)'}],{duration:380,delay:i*22,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'}); });
       setTimeout(function(){
-        fill(greet,next);
+        var ow=greet.getBoundingClientRect().width;
+        fill(greet,next); greet.style.width='auto';
+        var nw=greet.getBoundingClientRect().width;
+        greet.style.width=ow+'px'; void greet.offsetWidth; greet.style.width=nw+'px';
         [].forEach.call(greet.children,function(c,i){ c.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:520,delay:i*28,easing:'cubic-bezier(.2,.9,.3,1.15)',fill:'backwards'}); });
       },380+out.length*22);
     },2600);
