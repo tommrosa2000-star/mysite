@@ -33,6 +33,7 @@ T = [
     ('<a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a class="lang" href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>'),
     # hero
     ('>Ciao! Sono Tommaso<', ">Hi! I'm Tommaso<"),
+    ('data-words="Ciao!|Hey!|What\'s up?|Hola!|Salut!"', 'data-words="Hi!|Hey!|What\'s up?|Ciao!|Hola!"'),
     ('Da bambino aprivo canali YouTube. <span class="mark">Oggi ne ho fatto un mestiere.</span>', 'As a kid I kept starting YouTube channels. <span class="mark">Today it\'s my job.</span>'),
     ("Oggi ho 26 anni, vivo a ", "Today I'm 26, I live in "),
     ('data-tip="dal 2024">Milano</span>', 'data-tip="since 2024">Milan</span>'),
