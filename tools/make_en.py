@@ -26,6 +26,7 @@ T = [
     ('href="fonts/bricolage-grotesque-latin-400-800.woff2"', 'href="../fonts/bricolage-grotesque-latin-400-800.woff2"'),
     ('<link rel="stylesheet" href="fonts/fonts.css">', '<link rel="stylesheet" href="../fonts/fonts.css">'),
     ('src="tommaso-hero.jpg"', 'src="../tommaso-hero.jpg"'),
+    ('src="yt-ultimo.jpg"', 'src="../yt-ultimo.jpg"'),
     ('src="loghi/', 'src="../loghi/'),
     # menu e selettore lingua
     ('<nav aria-label="Pagine">', '<nav aria-label="Pages">'),
