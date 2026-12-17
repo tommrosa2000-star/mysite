@@ -139,7 +139,7 @@ T = [
     ('Weekly Vlog su YouTube', 'Weekly Vlog on YouTube'),
     ('Ogni venerdì alle 11 esce una settimana della mia vita da founder, senza tagliare le parti difficili.', 'Every Friday at 11am, a week of my life as a founder, hard parts included. In Italian.'),
     ('Ogni venerdì alle 11', 'Every Friday at 11am'),
-    ("Guarda l'ultimo", 'Watch the latest'),
+    ('Vai al canale', 'Go to the channel'),
     ('Seguimi <b>', 'Follow me <b>'),
     ('Storie dal lavoro con i clienti e opinioni sul mestiere.', 'Stories from working with clients and opinions on the craft.'),
     ('Qui, invece di raccontare gli altri, racconto la mia vita tra lavoro, viaggi e problemi.', "Here, instead of telling other people's stories, I share my own life: work, travel and problems."),
