@@ -588,6 +588,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   });
   // il saluto cambia parola: Ciao! Hey! What's up?...
   var greet=h.querySelector('.greet'), gw=(h.getAttribute('data-words')||'').split('|').filter(Boolean), gi=0;
+  // la prima riga (saluto più lungo + "Sono") deve sempre stare nella colonna: se non ci sta, il titolo si rimpicciolisce
+  var fitHello=function(){
+    if(!greet) return;
+    h.style.fontSize=''; var cur=greet.textContent, best=cur, bw=0;
+    (gw.length?gw:[cur]).forEach(function(w){ fill(greet,w); greet.style.width='auto'; var x=greet.getBoundingClientRect().width; if(x>bw){ bw=x; best=w; } });
+    fill(greet,best); greet.style.width='auto';
+    var need=l1.getBoundingClientRect().width, avail=h.parentElement.clientWidth;
+    if(need>avail){ var fs=parseFloat(getComputedStyle(h).fontSize); h.style.fontSize=(fs*avail/need*0.97)+'px'; }
+    fill(greet,cur); greet.style.width='auto';
+  };
+  fitHello(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHello);
+  var fitT; addEventListener('resize',function(){ clearTimeout(fitT); fitT=setTimeout(fitHello,120); });
   if(greet && gw.length>1 && !reduce){
     setInterval(function(){
       if(document.hidden) return;
