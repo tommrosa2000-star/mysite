@@ -19,7 +19,8 @@
 <meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tommaso Rosa", "url": "https://tommasorosa.com/", "image": "https://tommasorosa.com/tommaso-hero.jpg", "jobTitle": "Co-Founder & CEO", "worksFor": {"@type": "Organization", "name": "Makerloop", "url": "https://makerloop.it"}, "address": {"@type": "PostalAddress", "addressLocality": "Milano", "addressCountry": "IT"}, "knowsAbout": ["Comunicazione digitale", "Social media marketing", "Brand identity", "Advertising", "Video marketing"], "sameAs": ["https://www.youtube.com/@TommasoRosa00", "https://www.instagram.com/_tommasorosa_/", "https://www.linkedin.com/in/tommasorosa/"]}</script>
-<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}body>:not(#blob){zoom:var(--z,1)}</style>
+<script>/* schermi grandi: il sito si ingrandisce in proporzione, come un portatile visto più grande */(function(){var r=document.documentElement;function z(){r.style.setProperty('--z',innerWidth>1500?(innerWidth/1500).toFixed(4):'1');}z();addEventListener('resize',z);})();</script>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -597,9 +598,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   var fitHello=function(){
     if(!greet) return;
     h.style.fontSize=''; var cur=greet.textContent, best=cur, bw=0;
-    (gw.length?gw:[cur]).forEach(function(w){ fill(greet,w); greet.style.width='auto'; var x=greet.getBoundingClientRect().width; if(x>bw){ bw=x; best=w; } });
+    (gw.length?gw:[cur]).forEach(function(w){ fill(greet,w); greet.style.width='auto'; var x=greet.offsetWidth; if(x>bw){ bw=x; best=w; } });
     fill(greet,best); greet.style.width='auto';
-    var need=l1.getBoundingClientRect().width, avail=h.parentElement.clientWidth;
+    var need=l1.offsetWidth, avail=h.parentElement.clientWidth;
     if(need>avail){ var fs=parseFloat(getComputedStyle(h).fontSize); h.style.fontSize=(fs*avail/need*0.97)+'px'; }
     fill(greet,cur); greet.style.width='auto';
   };
@@ -611,9 +612,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       var out=[].slice.call(greet.children), next=gw[(gi=(gi+1)%gw.length)];
       out.forEach(function(c,i){ c.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-115%)',opacity:0}],{duration:260,delay:i*14,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'}); });
       setTimeout(function(){
-        var ow=greet.getBoundingClientRect().width;
+        var ow=greet.offsetWidth;
         fill(greet,next); greet.style.width='auto';
-        var nw=greet.getBoundingClientRect().width;
+        var nw=greet.offsetWidth;
         greet.style.width=ow+'px'; void greet.offsetWidth; greet.style.width=nw+'px';
         [].forEach.call(greet.children,function(c,i){ c.animate([{transform:'translateY(115%)',opacity:0},{transform:'translateY(40%)',opacity:.6,offset:.45},{transform:'translateY(0)',opacity:1}],{duration:380,delay:i*18,easing:'cubic-bezier(.2,.9,.3,1.15)',fill:'backwards'}); });
       },260+out.length*14);
@@ -637,7 +638,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   // timeline orizzontale: frecce e tasti per scorrere le tappe
   var tlt=$('tl-track'), tlp=$('tl-prev'), tln=$('tl-next');
   if(tlt){
-    var step=function(dir){ var it=tlt.querySelector('.tl-item'); tlt.scrollBy({left:dir*(it?it.getBoundingClientRect().width:260),behavior:reduce?'auto':'smooth'}); };
+    var step=function(dir){ var it=tlt.querySelector('.tl-item'); tlt.scrollBy({left:dir*(it?it.offsetWidth:260),behavior:reduce?'auto':'smooth'}); };
     var upd=function(){ tlp.disabled=tlt.scrollLeft<4; tln.disabled=tlt.scrollLeft+tlt.clientWidth>=tlt.scrollWidth-4; };
     tlp.addEventListener('click',function(){ step(-1); }); tln.addEventListener('click',function(){ step(1); });
     tlt.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ e.preventDefault(); step(1); } if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); } });
@@ -656,8 +657,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   // linea del percorso: dal primo all'ultimo pallino
   function journeyLine(){
     var j=$('journey'); if(!j) return; var bs=j.querySelectorAll('.j-stop b'); if(bs.length<2) return;
-    var jr=j.getBoundingClientRect(), a=bs[0].getBoundingClientRect(), z=bs[bs.length-1].getBoundingClientRect();
-    var line=j.querySelector('.j-line'); line.style.top=((a.top+a.height/2)-jr.top)+'px'; line.style.bottom=(jr.bottom-(z.top+z.height/2))+'px';
+    var jr=j.getBoundingClientRect(), a=bs[0].getBoundingClientRect(), z=bs[bs.length-1].getBoundingClientRect(), zf=(jr.width/j.offsetWidth)||1;
+    var line=j.querySelector('.j-line'); line.style.top=(((a.top+a.height/2)-jr.top)/zf)+'px'; line.style.bottom=((jr.bottom-(z.top+z.height/2))/zf)+'px';
   }
   journeyLine(); addEventListener('resize',journeyLine); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ journeyLine(); });
   // i loghi scorrono sempre da sinistra verso destra; con lo scroll accelerano un po'
